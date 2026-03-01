@@ -1,6 +1,6 @@
-# Binaries
-github-backup
-github-backup.exe
+# Binaries (root-level only)
+/github-backup
+/github-backup.exe
 *.exe
 *.test
 *.out

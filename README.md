@@ -56,15 +56,28 @@ Requires [Go 1.22+](https://go.dev/dl/).
 ```bash
 git clone https://github.com/aistiak/github-backup-tool.git
 cd github-backup-tool
-go install .
+go install ./cmd/github-backup
 ```
 
-This places the `github-backup` binary in `$(go env GOPATH)/bin`. Make sure that directory is in your `PATH`.
+This places the `github-backup` binary in `$(go env GOPATH)/bin`.
+
+Add that directory to your `PATH` if it isn't already:
+
+```bash
+# bash / zsh — add to ~/.bashrc or ~/.zshrc
+export PATH="$PATH:$(go env GOPATH)/bin"
+```
+
+Then reload your shell (`source ~/.zshrc`) and confirm:
+
+```bash
+github-backup --version
+```
 
 ### go install (once published)
 
 ```bash
-go install github.com/aistiak/github-backup-tool@latest
+go install github.com/aistiak/github-backup-tool/cmd/github-backup@latest
 ```
 
 ---
@@ -225,22 +238,22 @@ git clone https://github.com/aistiak/github-backup-tool.git
 cd github-backup-tool
 
 # Run directly without building (recompiles on each run)
-go run . check
-go run . start --once --backup-dir /tmp/test-backup
-go run . start --web --log-level debug
+go run ./cmd/github-backup check
+go run ./cmd/github-backup start --once --backup-dir /tmp/test-backup
+go run ./cmd/github-backup start --web --log-level debug
 ```
 
 ### Build the binary
 
 ```bash
-go build -o github-backup .
+go build -o github-backup ./cmd/github-backup
 ./github-backup --version
 ```
 
 ### Build with version tag
 
 ```bash
-go build -ldflags "-X main.version=0.1.0" -o github-backup .
+go build -ldflags "-X main.version=0.1.0" -o github-backup ./cmd/github-backup
 ./github-backup --version
 # github-backup 0.1.0
 ```
@@ -254,6 +267,7 @@ go test ./...
 ### Project structure
 
 ```
+cmd/github-backup/   ← entry point (produces the github-backup binary)
 cmd/backup/          ← CLI subcommands (root, start, status, check)
 internal/checker/    ← dependency detection + OS-specific install messages
 internal/config/     ← TOML load/write, defaults, Exists()
