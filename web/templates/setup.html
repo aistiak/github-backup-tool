@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Backup — Setup</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/htmx.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>GitHub Backup — First Run Setup</h1>
+  </header>
+
+  <div class="setup-card">
+    <h2>Choose a backup directory</h2>
+    <p>All your GitHub repositories will be mirrored here. The directory will be created if it does not exist.</p>
+
+    <form hx-post="/setup" hx-target="#setup-error" hx-swap="innerHTML">
+      <div class="form-group">
+        <label for="backup_dir">Backup directory</label>
+        <input
+          type="text"
+          id="backup_dir"
+          name="backup_dir"
+          value="{{.DefaultDir}}"
+          placeholder="/Users/yourname/github-backups"
+          autocomplete="off"
+        >
+      </div>
+      <div id="setup-error">
+        {{if .Error}}<p class="error-msg">{{.Error}}</p>{{end}}
+      </div>
+      <button type="submit" class="btn-primary">Start backup</button>
+    </form>
+  </div>
+</body>
+</html>

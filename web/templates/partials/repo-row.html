@@ -1,0 +1,28 @@
+{{define "repo-row.html"}}
+<tr id="repo-{{.Name}}" data-repo-name="{{.Name}}">
+  <td><strong>{{.Name}}</strong>{{if .IsPrivate}} <span style="color:#8b949e;font-size:11px">(private)</span>{{end}}</td>
+  <td>
+    {{if eq (print .Status) "active"}}
+      <span class="badge badge-active">active</span>
+    {{else if eq (print .Status) "error"}}
+      <span class="badge badge-error" title="{{.LastSyncError}}">error</span>
+    {{else if eq (print .Status) "remote-deleted"}}
+      <span class="badge badge-remote-deleted">remote-deleted</span>
+    {{else if eq (print .Status) "auth-paused"}}
+      <span class="badge badge-auth-paused">auth-paused</span>
+    {{else}}
+      <span class="badge badge-pending">{{.Status}}</span>
+    {{end}}
+  </td>
+  <td>
+    {{if .LastSyncAt.IsZero}}
+      <span style="color:#8b949e">—</span>
+    {{else}}
+      {{.LastSyncAt.Format "2006-01-02 15:04"}}
+    {{end}}
+  </td>
+  <td>
+    {{if .RemoteExists}}✓{{else}}<span style="color:#da3633">✗</span>{{end}}
+  </td>
+</tr>
+{{end}}

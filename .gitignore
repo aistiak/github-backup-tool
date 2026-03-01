@@ -1,0 +1,25 @@
+# Binaries
+github-backup
+github-backup.exe
+*.exe
+*.test
+*.out
+
+# Go
+vendor/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.tmp
+
+# Backup state (user data, not tracked)
+state.json
+*.log
+
+# Config (user-specific)
+config.toml

@@ -1,0 +1,20 @@
+# Required: path to the local backup directory
+backup_dir = "/Users/username/github-backups"
+
+# How often to check remote repos for changes (Go duration string)
+# Examples: "15m", "1h", "2h30m"
+interval = "30m"
+
+# Web dashboard port (only used when --web flag is passed)
+web_port = 8080
+
+[log]
+# Log level: debug, info, warn, error
+level = "info"
+
+# Path to structured JSON log file, relative to backup_dir.
+# Leave empty to disable file logging.
+file = "backup.log"
+
+# Max number of sync records retained per repository
+max_history = 20
